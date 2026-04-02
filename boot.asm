@@ -1,7 +1,17 @@
 ORG 0
 BITS 16 ; real mode
 
+_start:
+    jmp short start
+    nop
+
+    times 33 db 0 ; fill with 33 bytes of nulls
+
+
 start:
+    jmp 0x7c0:step2 ; set Code Segment to 0x7c0
+
+step2:
     cli ; clear interrupts
     mov ax, 0x7c0 ; set data segment to expected boot location
     mov ds, ax
